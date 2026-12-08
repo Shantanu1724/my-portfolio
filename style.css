@@ -125,3 +125,41 @@ footer {
     padding: 70px 20px;
   }
 }
+body.light {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+body.light .navbar {
+  background-color: #e2e8f0;
+}
+
+body.light .navbar a {
+  color: #0f172a;
+}
+
+body.light .skill-list li,
+body.light .card {
+  background-color: #e2e8f0;
+}
+
+body.light .hero h1,
+body.light .section h2 {
+  color: #0369a1;
+}
+
+body.light .hero p,
+body.light footer {
+  color: #475569;
+}
+
+#theme-toggle {
+  margin-left: 20px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  background-color: #38bdf8;
+  color: #0f172a;
+  font-weight: bold;
+  cursor: pointer;
+}
