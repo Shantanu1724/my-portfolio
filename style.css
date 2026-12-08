@@ -219,3 +219,24 @@ body.light .error {
 body.light .success {
   color: #15803d;
 }
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+}
+
+.card a {
+  display: inline-block;
+  margin-top: 12px;
+  color: #38bdf8;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.card a:hover {
+  text-decoration: underline;
+}
+
+body.light .card a {
+  color: #0369a1;
+}
