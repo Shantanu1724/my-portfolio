@@ -2,103 +2,127 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shantanu | Web Developer</title>
-  <meta name="description" content="Portfolio of Shantanu, a BCA graduate in Data Analytics learning full-stack web development.">
+  <meta name="description" content="Shantanu is a data-minded web developer building full-stack websites. Open to full-time roles and freelance work.">
+  <meta name="theme-color" content="#f4f1ea">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://shantanu1724.github.io/my-portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shantanu | Web Developer">
+<meta property="og:description" content="A data-minded web developer building full-stack websites. Open to full-time roles and freelance work.">
+<meta property="og:url" content="https://shantanu1724.github.io/my-portfolio/">
+  <script>document.documentElement.classList.add("js")</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <header class="navbar">
-    <a href="#home" class="logo">Shantanu</a>
-    <nav>
+  <header class="top">
+    <a class="top__name" href="#top">Shantanu</a>
+    <nav class="top__nav" aria-label="Main">
+      <a href="#work">Work</a>
       <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
-      <button id="theme-toggle" type="button">Light mode</button>
     </nav>
+    <p class="top__clock">India <time id="clock">--:--</time> IST</p>
   </header>
 
-  <main>
-    <section id="home" class="hero">
-      <h1>Hi, I am Shantanu</h1>
-      <p>BCA graduate (Data Analytics) becoming a full-stack web developer.</p>
-      <a href="#projects" class="button">See my work</a>
+  <main id="top">
+    <section class="hero">
+      <p class="hero__status"><span class="dot"></span>Open to full-time roles and freelance projects</p>
+      <h1 class="hero__title">A web developer who <em>thinks in data.</em></h1>
+      <p class="hero__lead">I studied data analytics, and now I build full-stack websites. Clean structure underneath, a bit of personality on top.</p>
+      <div class="hero__actions">
+        <a class="btn btn--solid" href="#work">See the work</a>
+        <a class="btn" href="mailto:work.shan@outlook.com">Say hello</a>
+      </div>
     </section>
 
-    <section id="about" class="section">
-      <h2>About Me</h2>
-      <p>
-        I completed my BCA with a specialization in Data Analytics from Amity
-        University, Noida. I am now building real web projects to become a
-        full-stack developer.
-      </p>
+    <section class="section" id="work">
+      <div class="section__head reveal">
+        <h2 class="section__title">Selected work</h2>
+        <p class="section__note">Small, real, and built from scratch.</p>
+      </div>
+      <ol class="work">
+        <li class="reveal">
+          <a class="work__link" href="https://github.com/Shantanu1724/my-portfolio" target="_blank" rel="noopener">
+            <span class="work__num">01</span>
+            <div>
+              <h3 class="work__name">This portfolio</h3>
+              <p class="work__desc">Designed and coded by hand: an editorial layout, a live clock, scroll animations, and direct contact links. No templates, no frameworks.</p>
+            </div>
+            <span class="work__tags">HTML · CSS · JavaScript</span>
+            <span class="work__arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="reveal">
+          <a class="work__link" href="https://github.com/Shantanu1724/contact-backend" target="_blank" rel="noopener">
+            <span class="work__num">02</span>
+            <div>
+              <h3 class="work__name">Contact API</h3>
+              <p class="work__desc">A back end that receives messages from a form, checks them again on the server, and stores them in a Postgres database.</p>
+            </div>
+            <span class="work__tags">Node.js · Express · PostgreSQL</span>
+            <span class="work__arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="reveal">
+          <div class="work__link work__link--soon">
+            <span class="work__num">03</span>
+            <div>
+              <h3 class="work__name">Trade journal</h3>
+              <p class="work__desc">A journal that logs every trade and shows what the numbers say about my habits. Web development and data analysis in one project.</p>
+            </div>
+            <span class="work__tags">Planned</span>
+          </div>
+        </li>
+      </ol>
     </section>
 
-    <section id="skills" class="section">
-      <h2>Skills</h2>
-     <ul class="skill-list">
-  <li>HTML</li>
-  <li>CSS</li>
-  <li>Git</li>
-  <li>Data Analysis</li>
-  <li>SQL</li>
-  <li>Excel</li>
-</ul>
+    <section class="section" id="about">
+      <div class="about">
+        <h2 class="section__title reveal">About</h2>
+        <div class="about__text reveal">
+          <p class="about__first">I did my BCA in data analytics at Amity University, Noida, and learned how data behaves. Then I got curious about the part people actually see, and started building websites.</p>
+          <p>I'm a perfectionist. I'll rework a spacing value until it feels right, and I don't ship anything I can't explain. It slows me down a little, and the work is better for it.</p>
+          <p>Outside of code, I'm into trading: forex, futures and options, and portfolio management. I like systems where a good setup does most of the work, and I try to write code the same way.</p>
+          <ul class="tools" aria-label="Tools I work with">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+            <li>Node.js</li>
+            <li>Express</li>
+            <li>PostgreSQL</li>
+            <li>Git and GitHub</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <section id="projects" class="section">
-  <h2>Projects</h2>
-  <div class="project-grid">
-
-    <div class="card">
-      <h3>Portfolio Website</h3>
-      <p>A responsive personal site with a sticky navigation bar, built with HTML and CSS and hosted for free on GitHub Pages.</p>
-      <a href="https://github.com/Shantanu1724/my-portfolio" target="_blank" rel="noopener">View code</a>
-    </div>
-
-    <div class="card">
-      <h3>Light/Dark Theme Toggle</h3>
-      <p>A button that switches the whole site between dark and light colors, using JavaScript to toggle a CSS class.</p>
-      <a href="https://github.com/Shantanu1724/my-portfolio" target="_blank" rel="noopener">View code</a>
-    </div>
-
-    <div class="card">
-      <h3>Contact Form with Validation</h3>
-      <p>A form that checks the name, email format, and message length in JavaScript and shows clear error messages.</p>
-      <a href="https://github.com/Shantanu1724/my-portfolio" target="_blank" rel="noopener">View code</a>
-    </div>
-
-  </div>
-</section>
-
-    <section id="contact" class="section">
-  <h2>Contact</h2>
-  <p>Email: shantanugupta1724gmail.com</p>
-
-  <form id="contact-form" class="contact-form" novalidate>
-    <label for="name">Name</label>
-    <input type="text" id="name" name="name">
-    <p class="error" id="name-error"></p>
-
-    <label for="email">Email</label>
-    <input type="email" id="email" name="email">
-    <p class="error" id="email-error"></p>
-
-    <label for="message">Message</label>
-    <textarea id="message" name="message" rows="5"></textarea>
-    <p class="error" id="message-error"></p>
-
-    <button type="submit" class="button">Send message</button>
-    <p class="success" id="form-success"></p>
-  </form>
-</section>
+    <section class="section" id="contact">
+      <div class="contact">
+        <h2 class="section__title reveal">Have a project, or a role in mind?</h2>
+        <p class="contact__lead reveal">Email is best, WhatsApp is faster. I'm in India (IST) and happy to work around your hours.</p>
+        <a class="contact__mail reveal" href="mailto:work.shan@outlook.com">work.shan@outlook.com</a>
+        <div class="contact__links reveal">
+          <button class="btn" id="copy-email" type="button">Copy email</button>
+          <a class="btn" href="resume.pdf" download="Shantanu-Resume.pdf">Resume</a>
+          <a class="btn" href="https://wa.me/919768976896" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn" href="tel:+919768976896">Call</a>
+          <a class="btn" href="https://www.linkedin.com/in/shantanuxvii" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/Shantanu1724" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 | Shantanu</p>
+  <footer class="footer">
+    <p>© 2026 Shantanu</p>
+    <p>Built from scratch with HTML, CSS and JavaScript.</p>
   </footer>
+
   <script src="script.js"></script>
 </body>
 </html>

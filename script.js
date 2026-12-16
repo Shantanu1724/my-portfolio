@@ -1,53 +1,43 @@
-const button = document.getElementById("theme-toggle");
+const clock = document.getElementById("clock");
 
-button.addEventListener("click", function () {
-  document.body.classList.toggle("light");
-
-  if (document.body.classList.contains("light")) {
-    button.textContent = "Dark mode";
-  } else {
-    button.textContent = "Light mode";
-  }
-});
-const form = document.getElementById("contact-form");
-
-function showError(fieldId, message) {
-  document.getElementById(fieldId + "-error").textContent = message;
+function showTime() {
+  clock.textContent = new Date().toLocaleTimeString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23"
+  });
 }
 
-form.addEventListener("submit", function (event) {
-  event.preventDefault();
+showTime();
+setInterval(showTime, 1000);
+const watcher = new IntersectionObserver(
+  function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        watcher.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.15 }
+);
 
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const message = document.getElementById("message").value.trim();
-  const success = document.getElementById("form-success");
+document.querySelectorAll(".reveal").forEach(function (item) {
+  watcher.observe(item);
+});
 
-  let isValid = true;
+const copyButton = document.getElementById("copy-email");
 
-  showError("name", "");
-  showError("email", "");
-  showError("message", "");
-  success.textContent = "";
-
-  if (name === "") {
-    showError("name", "Please enter your name.");
-    isValid = false;
+copyButton.addEventListener("click", async function () {
+  try {
+    await navigator.clipboard.writeText("work.shan@outlook.com");
+    copyButton.textContent = "Copied";
+  } catch (error) {
+    copyButton.textContent = "Copy it from the address above";
   }
 
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailPattern.test(email)) {
-    showError("email", "Please enter a valid email address.");
-    isValid = false;
-  }
-
-  if (message.length < 10) {
-    showError("message", "Message must be at least 10 characters.");
-    isValid = false;
-  }
-
-  if (isValid) {
-    success.textContent = "Thank you, " + name + "! Your message looks good.";
-    form.reset();
-  }
+  setTimeout(function () {
+    copyButton.textContent = "Copy email";
+  }, 2000);
 });
